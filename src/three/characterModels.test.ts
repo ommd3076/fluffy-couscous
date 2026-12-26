@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as THREE from 'three';
-// @ts-expect-error Node fs module in test environment
 import fs from 'node:fs';
-// @ts-expect-error Node path module in test environment
 import path from 'node:path';
 import {
   createNickWildeHead,

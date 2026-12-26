@@ -1,0 +1,15 @@
+<!doctype html><title>Heads (test page)</title><body style="margin:0;background:#3a3f46">
+<script type="module">
+import * as THREE from 'three';
+import { buildBuiltinHead, addCharacterLights } from '/src/ar/rig.ts';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(1280, 860); r.setClearColor(0x4b525c); r.outputColorSpace = THREE.SRGBColorSpace; document.body.append(r.domElement);
+const s = new THREE.Scene(); addCharacterLights(s);
+const c = new THREE.PerspectiveCamera(30, 1280 / 860, 0.1, 100); c.position.z = 19;
+const poses = [[0, {}], [0.6, {}], [0, { jawOpen: 0.8, browUp: 1 }], [-0.4, { blinkL: 1, blinkR: 1 }]];
+['fox', 'bunny'].forEach((kind, row) => poses.forEach(([yaw, b], col) => {
+  const h = buildBuiltinHead(kind); h.root.position.set(-5.2 + col * 3.45, row ? -3 : 1.7, 0); h.root.rotation.y = yaw;
+  h.update({ jawOpen: 0, blinkL: 0, blinkR: 0, browUp: 0, ...b }); s.add(h.root);
+}));
+r.render(s, c); document.title = 'ready';
+</script>

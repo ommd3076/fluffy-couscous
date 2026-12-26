@@ -1,0 +1,21 @@
+<!doctype html><title>Compositor on photos (test page)</title><body style="margin:0;background:#111"><canvas id="c"></canvas>
+<script type="module">
+import { Compositor } from '/src/ar/compositor.ts';
+import * as characters from '/src/ar/characters.ts';
+import * as recognise from '/src/ar/recognise.ts';
+Object.assign(window, { characters, recognise });
+const still = document.createElement('canvas'); still.width = 960; still.height = 720; const g = still.getContext('2d');
+let img = null;
+window.show = async (url) => { const i = new Image(); i.src = url; await i.decode(); img = i; };
+setInterval(() => { if (!img) return; const k = Math.max(960 / img.width, 720 / img.height); g.drawImage(img, (960 - img.width * k) / 2, 0, img.width * k, img.height * k); }, 66);
+await show(new URLSearchParams(location.search).get('img'));
+await new Promise((r) => setTimeout(r, 200));
+const v = document.createElement('video'); v.muted = true; v.srcObject = still.captureStream(15); await v.play();
+const comp = (window.comp = new Compositor(document.getElementById('c')));
+window.hands = null; window.people = []; window.still = still;
+const track = comp.quadTracker, real = track.update.bind(track);
+const asQuad = (h) => [h[0].index, h[1].index, h[1].thumb, h[0].thumb];
+track.update = (q, now) => real(window.hands ? asQuad(window.hands) : q, now);
+comp.onPeople((p) => (window.people = p));
+await comp.start(v); document.title = 'ready';
+</script>

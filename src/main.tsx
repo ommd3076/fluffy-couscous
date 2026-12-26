@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
+import { CallApp } from './ui/CallApp';
 import './index.css';
 
 interface ErrorBoundaryProps {
@@ -143,7 +144,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      {new URLSearchParams(window.location.search).get('classic') === '1' ? <App /> : <CallApp />}
     </ErrorBoundary>
   </React.StrictMode>
 );

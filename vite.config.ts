@@ -9,6 +9,7 @@ export default defineConfig({
     host: true,
     allowedHosts: true,
   },
+  worker: { format: 'es' },
   build: {
     target: 'esnext',
     chunkSizeWarningLimit: 1200,

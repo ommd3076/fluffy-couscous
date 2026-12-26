@@ -30,3 +30,7 @@ lerna-debug.log*
 cloudflared.exe
 *.png
 
+
+# Local worker state
+.wrangler/
+.dev.vars*

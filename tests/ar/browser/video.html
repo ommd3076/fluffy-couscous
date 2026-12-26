@@ -1,0 +1,13 @@
+<!doctype html><title>Compositor on a video (test page)</title><body style="margin:0;background:#111">
+<canvas id="c"></canvas>
+<script type="module">
+import { Compositor } from '/src/ar/compositor.ts';
+const q = new URLSearchParams(location.search);
+const v = document.createElement('video'); v.muted = true; v.loop = true; v.src = '/test-video';
+await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('video')); });
+const c = new Compositor(document.getElementById('c'));
+window.people = []; window.comp = c; window.video = v;
+c.onPeople((p) => { window.people = p; for (const x of p) if (!x.characterId) c.setCharacterFor(x.faceId, q.get('as') ?? 'fox'); });
+if (q.get('mode')) c.setMode(q.get('mode'));
+await v.play(); await c.start(v); document.title = 'ready';
+</script>
